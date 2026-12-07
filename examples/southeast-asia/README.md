@@ -1,6 +1,6 @@
 # Example: Southeast Asia Regional
 
-A multi-country, multi-AOI configuration for regional monitoring across the Mekong subregion, mainland Southeast Asia, and adjacent Pacific island states. This is the template that powers the regional situational awareness deployments in Dr Non's smart-city practice.
+A multi-country, multi-AOI module set for regional monitoring across the Mekong subregion, mainland Southeast Asia, and adjacent Pacific island states. This is the template that powers the regional situational awareness deployments in Dr Non's smart-city practice.
 
 ## What it does
 
@@ -19,38 +19,36 @@ Modules are region-aware: switching AOI re-queries the data sources with the new
 ```
 examples/southeast-asia/
 ├── README.md
-├── aoi/
-│   ├── index.ts             # exports all AOIs + a country picker
-│   ├── thailand.ts
-│   ├── vietnam.ts
-│   ├── cambodia.ts
-│   ├── laos.ts
-│   ├── myanmar.ts
-│   ├── malaysia.ts
-│   ├── indonesia.ts
-│   ├── philippines.ts
-│   ├── singapore.ts
-│   ├── brunei.ts
-│   ├── timor-leste.ts
-│   ├── mekong.ts
-│   ├── haze-corridor.ts
-│   ├── typhoon-belt.ts
-│   └── pacific.ts
-├── page.tsx                 # drop-in page with AOI selector
-└── registry.ts              # all 30 modules — full set
+├── registry.ts                # drop into src/modules/registry.ts
+└── aoi/
+    ├── index.ts               # exports all AOIs + a country picker
+    ├── thailand.ts
+    ├── vietnam.ts
+    ├── cambodia.ts
+    ├── laos.ts
+    ├── myanmar.ts
+    ├── malaysia.ts
+    ├── indonesia.ts
+    ├── philippines.ts
+    ├── singapore.ts
+    ├── brunei.ts
+    ├── timor-leste.ts
+    ├── mekong.ts
+    ├── haze-corridor.ts
+    ├── typhoon-belt.ts
+    └── pacific.ts
 ```
 
 ## How to use
 
 ```bash
-cp -r examples/southeast-asia/aoi       src/data/aoi/
-cp examples/southeast-asia/page.tsx     src/app/page.tsx
+cp -r examples/southeast-asia/aoi       src/data/aoi/        # for your own state
 cp examples/southeast-asia/registry.ts  src/modules/registry.ts
 npm install
 npm run dev
 ```
 
-You'll get a country picker in the top bar. Selecting a country re-bounds the map, re-queries every module, and re-fits the AOI on the dashboard.
+The AOI files are **reference data**, not configuration the dashboard reads. They're useful as a starting point for your own region picker, query parameter, or map bounds.
 
 ## AOIs
 
@@ -83,8 +81,6 @@ This configuration is designed to support common regional use cases:
 - **Agricultural monitoring** — rice bowl (Vietnam Mekong delta, Thailand Central Plains, Myanmar Irrawaddy)
 - **Coastal erosion / sea-level rise** — Mekong delta, Bangkok, Jakarta, Manila, Pacific atolls
 - **Coral reef & fisheries** — Coral Triangle (Indonesia, Philippines, Malaysia, Timor-Leste, PNG, Solomon Islands)
-
-For policy briefs on each, see [`docs/policy-briefs/`](../../docs/policy-briefs/) (planned).
 
 ## Attribution
 

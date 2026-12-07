@@ -12,17 +12,17 @@ import { jaxaTellus } from "./earth-observation/jaxa-tellus";
 import { gk2aKorea } from "./earth-observation/gk2a-korea";
 
 // Orbital & air traffic
-import { openskyNetwork } from "./orbital-air-traffic/opensky-network";
+import { openSkyNetwork } from "./orbital-air-traffic/opensky-network";
 import { celestrak } from "./orbital-air-traffic/celestrak";
 import { spaceTrack } from "./orbital-air-traffic/space-track";
-import { flightLabsThai } from "./orbital-air-traffic/flightlabs-thai";
+import { flightlabsThai } from "./orbital-air-traffic/flightlabs-thai";
 
 // Conflict & events
 import { acled } from "./conflict-events/acled";
 import { gdeltEvents } from "./conflict-events/gdelt-events";
 import { gdeltNews } from "./conflict-events/gdelt-news";
 import { reliefweb } from "./conflict-events/reliefweb";
-import { predictHq } from "./news-info/predicthq";
+import { predicthq } from "./conflict-events/predicthq";
 
 // Environmental
 import { openMeteoAqi } from "./environmental/open-meteo-aqi";
@@ -37,7 +37,7 @@ import { googleTrends } from "./news-info/google-trends";
 import { newsApi } from "./news-info/news-api";
 
 // Thailand-specific (works as a regional fallback for SEA-Thailand)
-import { pksbTransit } from "./thailand/pksb-transit";
+import { pksbTransit } from "./thailand/pksb";
 import { srtTrains } from "./thailand/srt-trains";
 import { btsMrt } from "./thailand/bts-mrt";
 import { longdoTraffic } from "./thailand/longdo-traffic";
@@ -56,17 +56,17 @@ export const ALL_MODULES: ModuleDefinition<unknown>[] = [
   gk2aKorea,
 
   // Orbital & air traffic
-  openskyNetwork,
+  openSkyNetwork,
   celestrak,
   spaceTrack,
-  flightLabsThai,
+  flightlabsThai,
 
   // Conflict & events
   acled,
   gdeltEvents,
   gdeltNews,
   reliefweb,
-  predictHq,
+  predicthq,
 
   // Environmental
   openMeteoAqi,

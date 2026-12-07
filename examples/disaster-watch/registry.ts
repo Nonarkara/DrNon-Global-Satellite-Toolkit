@@ -23,7 +23,7 @@ import { googleTrends } from "./news-info/google-trends";
 import { gdeltNews } from "./conflict-events/gdelt-news";
 
 // Events (logistics)
-import { predictHq } from "./news-info/predicthq";
+import { predicthq } from "./conflict-events/predicthq";
 
 export const ALL_MODULES: ModuleDefinition<unknown>[] = [
   // EO — primary signals
@@ -42,7 +42,7 @@ export const ALL_MODULES: ModuleDefinition<unknown>[] = [
   meteoblue,
 
   // Logistics & attention
-  predictHq,
+  predicthq,
   googleTrends,
   gdeltNews,
 ];

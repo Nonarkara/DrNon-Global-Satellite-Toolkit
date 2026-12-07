@@ -14,10 +14,6 @@ A production-grade, open-source framework for building satellite-powered dashboa
 >
 > **Original compilation, system design, architecture & product by Dr Non Arkaraprasertkul.**
 
-<p align="center">
-  <img src="assets/banner.jpg" alt="DrNon Global Satellite Toolkit — See Everything. Build Anything. Deploy Anywhere." width="100%" />
-</p>
-
 ---
 
 ## Run it in 30 seconds

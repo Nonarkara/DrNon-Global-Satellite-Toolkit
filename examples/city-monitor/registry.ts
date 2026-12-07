@@ -18,7 +18,7 @@ import { srtTrains } from "./thailand/srt-trains";
 import { longdoTraffic } from "./thailand/longdo-traffic";
 import { highwayCameras } from "./thailand/highway-cameras";
 import { gtfsBuses } from "./thailand/gtfs-buses";
-import { pksbTransit } from "./thailand/pksb-transit";
+import { pksbTransit } from "./thailand/pksb";
 import { thailandAdmin } from "./thailand/thailand-admin";
 
 // News

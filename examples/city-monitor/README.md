@@ -1,6 +1,6 @@
 # Example: City Monitor (Bangkok)
 
-A working dashboard configuration for a single-city situational awareness view. Drop-in replacement for the default `src/app/page.tsx` and `src/modules/registry.ts`.
+A curated module set for a single-city situational awareness view. Drop the `registry.ts` into your fork to expose this module set in the ModuleSelector.
 
 ## What it does
 
@@ -11,50 +11,37 @@ A 1-screen dashboard for a city operations center. Shows:
 - **Public transit status** (BTS / MRT / buses from `src/modules/thailand/`)
 - **Traffic camera snapshots** (Longdo + Highway Cams)
 - **Recent news** about the city (Google Trends + GDELT-news)
-- **Fire / haze hotspots** within 50 km of city center (NASA FIRMS)
+- **Fire / haze hotspots** within AOI (NASA FIRMS)
 
-The default AOI is **Bangkok** (13.7563° N, 100.5018° E), 50 km buffer. Change one line to retarget the entire dashboard at any city.
+The default AOI is **Bangkok** (13.7563° N, 100.5018° E), 50 km buffer. Adjust the AOI in your deployment config to retarget the entire dashboard at any city.
 
 ## Files
 
 | File | Where it goes in your fork | What it changes |
 |---|---|---|
-| `page.tsx` | `src/app/page.tsx` | Replaces the default starter page |
 | `registry.ts` | `src/modules/registry.ts` | Replaces the default module list with a city-focused subset |
+
+The default `src/app/page.tsx` already wires the `ModuleRail` + `ModuleSelector` UI; you do **not** need to replace it. After copying `registry.ts`, open the dashboard, click **Enable Modules**, and pick from the curated set.
 
 ## How to use
 
 ```bash
 # In a fresh clone of the toolkit
-cp examples/city-monitor/page.tsx     src/app/page.tsx
 cp examples/city-monitor/registry.ts  src/modules/registry.ts
 npm install
 npm run dev
-# Open http://localhost:3000
+# Open http://localhost:3000 → click "Enable Modules" → pick what you want
 ```
 
-With **zero env keys set**, the dashboard renders mock data for all modules. Add keys to `.env` to flip any module from `mock` → `live`.
+With **zero env keys set**, every selected module renders mock data. Add keys to `.env` to flip any module from `mock` → `live`.
 
 ## Retarget to another city
 
-Edit `AOI` in `page.tsx`:
+The registry is city-agnostic; the active AOI is set in your deployment (env var, query param, or your own page-level state). For non-Thailand cities, also adjust the `thailand/` modules — they're Thailand-specific by design. Replace them with your local transit / traffic / open-data equivalents.
 
-```ts
-const AOI = {
-  name: "Bangkok",
-  center: [100.5018, 13.7563] as [number, number],   // [lon, lat]
-  radiusKm: 50,
-  bbox: [100.35, 13.55, 100.85, 13.95] as [number, number, number, number],
-};
-```
+## Modules in this set
 
-Replace with your target city's coordinates. Everything downstream (FIRMS AOI filter, transit list, news query) is parameterised on this constant.
-
-For a non-Thailand city, also adjust the `thailand/` modules — they're Thailand-specific by design. Replace them with your local transit / traffic / open-data equivalents.
-
-## Modules enabled
-
-- `nasa-firms` (fire hotspots within radius)
+- `nasa-firms` (fire hotspots within AOI)
 - `open-meteo-aqi` (air quality)
 - `openaq` (ground station AQI)
 - `tmd-weather` (Thai Met Dept)
@@ -64,10 +51,10 @@ For a non-Thailand city, also adjust the `thailand/` modules — they're Thailan
 - `longdo-traffic` (Bangkok traffic)
 - `highway-cameras` (motorway CCTV)
 - `gtfs-buses` (bus routes)
-- `pksb-transit` (Phuket bus — keep even outside Bangkok; useful for coastal haze correlation)
-- `google-trends` (trending searches in the city)
+- `pksb` (Phuket Smart Bus — useful for coastal haze correlation)
+- `google-trends` (trending searches)
 - `news-api` (city-tagged news) — needs key
-- `gdelt-news` (free fallback)
+- `gdelt-news` (free news fallback)
 - `thailand-admin` (district metadata)
 
 15 modules — small enough to render fast, large enough to be useful.
